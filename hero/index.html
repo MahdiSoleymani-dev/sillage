@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sillage perfumes</title>
+<meta name="description" content="Start from a perfume you love and discover the scents that share its character.">
+<meta name="theme-color" content="#140904">
+<link rel="preload" as="image" href="img/amber/plate-m.webp" media="(max-aspect-ratio: 59/100)" fetchpriority="high">
+<link rel="preload" as="image" href="img/amber/plate-d.webp" media="(min-aspect-ratio: 59/100)" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..500&family=Figtree:wght@400;500&display=swap">
+<link rel="stylesheet" href="hero.css?v=dev">
+</head>
+<body data-world="amber">
+<header class="bar">
+  <a class="logo" href="./">Sillage</a>
+  <nav aria-label="Main"><a href="#">Brands</a><a href="#">Originals</a><a href="#">Similar scents</a><a href="#">Fragrance finder</a></nav>
+  <div class="tools">
+    <button aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+    <button aria-label="Cart, empty"><svg viewBox="0 0 24 24"><path d="M5 8.5h14l1 12H4z"/><path d="M8.5 8.5V7a3.5 3.5 0 0 1 7 0v1.5"/></svg></button>
+    <button class="menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3.5 9h17M3.5 15.5h17"/></svg></button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <div class="stage" id="stage">
+    <picture class="plate on" data-w="amber"><source media="(min-aspect-ratio: 59/100)" srcset="img/amber/plate-d.webp"><img src="img/amber/plate-m.webp" alt=""></picture>
+    <canvas id="glass" aria-hidden="true"></canvas>
+    <div class="grab" id="grab" tabindex="0" role="slider" aria-label="Turn the bottle" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0" aria-valuetext="Front"></div>
+  </div>
+  <div class="flash" id="flash" aria-hidden="true"><canvas class="bloom" width="256" height="256"></canvas><canvas class="beam" width="128" height="2"></canvas></div>
+  <div class="shade"></div>
+  <div class="copy">
+    <h1><span><b>Discover your</b></span> <span><b>signature scent</b></span></h1>
+    <div class="pick">
+      <div class="names" id="names" aria-live="off">
+        <p class="on" data-w="amber"><strong>Oud &amp; Amber</strong>Saffron, smoked oud, warm resin</p>
+        <p data-w="salt"><strong>Salt &amp; Juniper</strong>Juniper berry, sea salt, driftwood</p>
+        <p data-w="rose"><strong>Black Rose &amp; Plum</strong>Damask rose, black plum, patchouli</p>
+      </div>
+      <div class="arrows">
+        <button id="prev" aria-label="Previous perfume"><svg viewBox="0 0 28 24"><path d="M25 12H3.5M9.5 6l-6 6 6 6"/></svg></button>
+        <button id="next" aria-label="Next perfume"><svg viewBox="0 0 28 24"><path d="M3 12h21.5M18.5 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="line" id="line" aria-hidden="true"></div>
+    <button class="pause" id="pause">Pause automatic slides</button>
+    <div class="act"><a class="btn fill" href="#">Explore perfumes</a><a class="btn" href="#">Find similar scents</a></div>
+  </div>
+  <p class="hint" id="hint">Drag to turn</p>
+  <div class="veil"></div>
+</section>
+</main>
+<script src="bottle.js?v=dev"></script>
+<script src="hero.js?v=dev"></script>
+</body>
+</html>

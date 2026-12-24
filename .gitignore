@@ -1,0 +1,16 @@
+# built files
+sillage-mobile.html
+sillage-site.zip
+site-build/
+/index.html
+
+# renders and Blender files, all made by blender/scene.py
+renders/
+*.blend
+*.blend1
+__pycache__/
+
+# local only
+versions/
+.claude/
+blender/cyclesgpu.py

@@ -1,0 +1,126 @@
+/* Everything in .stage is measured in --H (the height of the rendered scene), so
+   the plate, the turning bottle and the stones stay locked together on any screen. */
+body{--ground:#140904;--ivory:#f7ecdc;--soft:#e9d6bd;--champagne:#ecc992;--lift:#f8ddb0;--ink:#241206}
+.over[data-w=amber]{--mote:#ffb55a;--mote2:#ffe2b0}.over[data-w=salt]{--mote:#86b4ff;--mote2:#e6f0ff}.over[data-w=rose]{--mote:#ff6f80;--mote2:#ffdcd8}
+body[data-world=salt]{--ground:#030814;--ivory:#eef4ff;--soft:#b9cae8;--champagne:#c9dcff;--lift:#e4eeff;--ink:#07142c}
+body[data-world=rose]{--ground:#11030a;--ivory:#fdefed;--soft:#e8c9ca;--champagne:#f0b9a9;--lift:#f9d2c6;--ink:#2a070f}
+:root{--H:100svh;
+  --serif:"Bodoni Moda","Bodoni MT",Didot,Georgia,serif;--sans:Figtree,system-ui,sans-serif;--out:cubic-bezier(.16,1,.3,1);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ground);color:var(--ivory);transition:background-color .6s,color .6s;font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--champagne);outline-offset:3px}
+
+.hero{touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;position:relative;height:100svh;min-height:540px;overflow:hidden;isolation:isolate;contain:paint}
+.stage{position:absolute;top:0;left:50%;width:0;height:var(--H);transform-origin:0 45%;animation:settle 2.2s var(--out) both}
+.stage>*,.over>*,.floats>*{position:absolute}
+.plate{opacity:0;transition:opacity .5s ease}.plate.on{opacity:1}
+/* what floats (.over) and what stands on the floor behind the bottle (.under): fully out of the way when not in use */
+.over,.under{opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s}.over.on,.under.on{opacity:1;visibility:visible;transition:opacity .5s ease}
+.over.clear,.under.clear{opacity:0}
+.cut,.cut *{transition:none!important}
+.over,.under{inset:0;pointer-events:none}.under>*{position:absolute}.over:not(.on) *{animation-play-state:paused!important}
+.plate.warm,.over.warm,.under.warm{opacity:.004;visibility:visible;transition:none}
+.plate{inset:0}.plate img{position:absolute;top:0;left:0;height:var(--H);width:auto;max-width:none;transform:translateX(-50%);display:block}
+#glass{top:calc(var(--H)*.095);left:calc(var(--H)*-.20);width:calc(var(--H)*.40);height:calc(var(--H)*.89);will-change:transform}
+/* the light that passes when one perfume replaces the other */
+.flash{position:absolute;inset:0;overflow:hidden;pointer-events:none;visibility:hidden}.flash.on{visibility:visible}
+.flash canvas{position:absolute;opacity:0;will-change:transform,opacity}
+.flash .bloom{left:50%;top:38%;width:calc(var(--H)*1.5);height:calc(var(--H)*1.5);margin:calc(var(--H)*-.75);}
+.flash .beam{top:-20%;bottom:-20%;left:50%;width:calc(var(--H)*.5);margin-left:calc(var(--H)*-.25);height:140%}
+.flash[data-to=amber]{--f0:#fff6e2;--f1:#ffc77bcc;--f2:#e0751a88}.flash[data-to=rose]{--f0:#fff1ee;--f1:#ff8f98cc;--f2:#a80f3488}.flash[data-to=salt]{--f0:#f4f9ff;--f1:#9cc4ffcc;--f2:#2a63d888}
+.side{max-width:none;pointer-events:none}
+/* the light steps: fewer specks, one slow swing instead of three, no bloom in the flash */
+[data-q=lite] .dust i:nth-child(n+6),[data-q=mid] .dust i:nth-child(n+10){display:none}
+[data-q=lite] .floats img{animation:bob var(--t) cubic-bezier(.37,0,.63,1) var(--d) infinite alternate}
+[data-q=lite] .flash .bloom{display:none}
+/* weak phones also lose what costs the most for the least: the smoke's slow drift (a large layer redrawn every frame),
+   the rising specks, and the masked shade, which needs a whole offscreen pass each frame; a plain gradient looks the same */
+[data-q=lite] .smoke{animation:none;opacity:.88}
+[data-q=lite] .dust{display:none}
+@supports (background:color-mix(in srgb,red,blue)){
+  [data-q=lite] .shade{-webkit-mask-image:none;mask-image:none;background:linear-gradient(#0000,color-mix(in srgb,var(--ground) 73%,#0000) 50%,var(--ground) 85%)}
+}
+.info{position:fixed;left:8px;bottom:8px;z-index:9;max-width:calc(100vw - 16px);padding:6px 9px;border-radius:6px;background:#000c;color:#fff;font:12px/1.4 system-ui;white-space:pre-wrap}
+.info button{margin-top:6px;padding:6px 12px;border:1px solid #fff8;border-radius:4px;background:none;color:#fff;font:inherit}
+.testing[data-off~=smoke] .smoke,.testing[data-off~=floats] .floats,.testing[data-off~=floats] .dust,.testing[data-off~=shade] .shade,.testing[data-off~=plate] .plate,.testing[data-off~=sides] .side,.testing[data-off~=bottle] #glass{display:none!important}
+.smoke{top:0;left:calc(var(--H)*-.3);height:var(--H);width:calc(var(--H)*.6);max-width:none;transform-origin:50% 70%;animation:drift 11s ease-in-out infinite alternate;pointer-events:none}
+.floats,.dust{inset:0;pointer-events:none}
+.floats>div{will-change:transform}
+.floats img{display:block;width:100%;--dy:calc(var(--H)*.0088);--dx:calc(var(--H)*.0048);--r:8deg;--f:0deg;
+  animation:bob var(--t) cubic-bezier(.37,0,.63,1) var(--d) infinite alternate,sway calc(var(--t)*1.37) cubic-bezier(.37,0,.63,1) var(--d) infinite alternate,roll calc(var(--t)*1.21) cubic-bezier(.37,0,.63,1) var(--d) infinite alternate}
+.over[data-w=rose] .floats img{--r:13deg;--f:26deg}   /* petals are light: they tip and turn a little more */
+.dust i{position:absolute;border-radius:50%;background:radial-gradient(var(--mote2),var(--mote) 45%,transparent 72%);animation:rise var(--t) linear var(--d) infinite}
+.grab{top:calc(var(--H)*.12);left:calc(var(--H)*-.16);width:calc(var(--H)*.32);height:calc(var(--H)*.56);cursor:grab;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.grab.held{cursor:grabbing}
+
+.shade{position:absolute;inset:auto 0 0;height:48%;background:var(--ground);transition:background-color .6s;-webkit-mask-image:linear-gradient(#0000,#000b 50%,#000f 85%);mask-image:linear-gradient(#0000,#000b 50%,#000f 85%);pointer-events:none}
+.veil{position:absolute;inset:0;background:var(--ground);pointer-events:none;animation:lift 1.1s ease-out both}
+
+.bar{position:absolute;z-index:5;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:max(10px,env(safe-area-inset-top)) 10px 0 20px}
+.logo{font:500 22px/44px var(--serif);letter-spacing:.02em}
+.bar nav{display:none}
+.tools{display:flex}
+.tools button{width:44px;height:44px;padding:11px;border:0;background:none;color:inherit;cursor:pointer}
+svg{display:block;width:100%;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+
+.copy{position:absolute;inset:auto 0 0;padding:0 20px max(22px,env(safe-area-inset-bottom));pointer-events:none}
+.copy>*{pointer-events:auto}
+h1{margin:0;font:400 clamp(34px,min(11.4vw,6.2svh),60px)/1.06 var(--serif);letter-spacing:-.015em}
+h1 span{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+h1 b{display:block;font-weight:inherit;animation:up 1.1s var(--out) .45s both}
+h1 span+span b{animation-delay:.55s}
+.pick{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 10px;animation:fade 1s ease-out .9s both}
+.names{display:grid;flex:1}.names p{grid-area:1/1;margin:0;color:var(--soft);font-size:15px;line-height:1.45;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .35s,transform .5s var(--out),visibility 0s .35s}
+.names p.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s .35s,transform .8s var(--out) .35s,visibility 0s .35s}
+.names strong{display:block;font-weight:500;font-size:17px;color:var(--ivory)}
+.arrows{display:flex;margin-right:-9px}.arrows button{width:46px;height:46px;padding:0 9px;border:0;background:none;color:inherit;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.arrows svg{stroke-width:1.2;opacity:.8;transition:transform .5s var(--out),opacity .25s}.arrows button:active svg{opacity:1;transform:translateX(5px)}.arrows #prev:active svg{transform:translateX(-5px)}
+@media(hover:hover){.arrows button:hover svg{opacity:1;transform:translateX(3px)}.arrows #prev:hover svg{transform:translateX(-3px)}}
+/* time left before the next perfume: one hairline per perfume */
+.line{display:flex;gap:6px;margin-bottom:18px;pointer-events:none;animation:fade 1s ease-out 1s both}
+.line i{flex:1;height:1px;background:color-mix(in srgb,var(--ivory) 16%,transparent)}
+.line b{display:block;height:1px;background:var(--ivory);opacity:.6;transform:scaleX(0);transform-origin:0 50%}
+.pause{position:absolute;right:20px;bottom:100%;padding:10px 14px;border:1px solid var(--ivory);border-radius:3px;background:var(--ground);color:var(--ivory);font:inherit;font-size:14px}.pause:not(:focus-visible){opacity:0;pointer-events:none}
+.act{display:flex;gap:10px;animation:fade 1s ease-out 1.05s both}
+.btn{flex:1;display:grid;place-items:center;min-height:52px;padding:0 12px;border:1px solid color-mix(in srgb,var(--ivory) 42%,transparent);border-radius:3px;font-weight:500;font-size:15px;white-space:nowrap;background:color-mix(in srgb,var(--ground) 55%,transparent);transition:background .25s,border-color .25s,transform .15s}
+.btn.fill{background:var(--champagne);border-color:var(--champagne);color:var(--ink)}
+.btn:active{transform:scale(.98)}
+@media(hover:hover){.btn:hover{border-color:var(--ivory)}.btn.fill:hover{background:var(--lift);border-color:var(--lift)}}
+.hint{position:absolute;left:0;right:0;top:calc(var(--H)*.668);margin:0;text-align:center;font-size:14px;opacity:0;transition:opacity .6s;pointer-events:none;text-shadow:0 1px 10px #000}
+.hint.on{opacity:.9}
+
+/* short phones */
+@media(max-aspect-ratio:59/100) and (max-height:700px){.pick{margin:4px 0 4px}.line{margin-bottom:12px}.names p{font-size:14px}.btn{min-height:46px}.hint{display:none}}
+
+/* tablets and desktop: the 16:9 plate, copy beside the bottle */
+@media(min-aspect-ratio:59/100){
+  :root{--H:max(100svh,56.25vw,540px)}
+}
+@media(min-aspect-ratio:1/1){
+  .bar{padding:22px max(4vw,28px) 0}
+  .bar nav{display:flex;gap:clamp(20px,2.6vw,40px);font-size:15px}
+  .bar nav a{padding:10px 0;border-bottom:1px solid transparent;transition:border-color .25s}.bar nav a:hover{border-color:var(--champagne)}
+  .menu{display:none}
+  .shade{inset:0;height:auto;-webkit-mask-image:linear-gradient(90deg,#000b,#0000 42%);mask-image:linear-gradient(90deg,#000b,#0000 42%)}
+  .copy{inset:0 auto 0 0;width:min(36vw,560px);padding:60px 0 0 max(4vw,28px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+  h1{font-size:clamp(34px,min(4.5vw,10svh),76px)}
+  .pick{width:min(100%,400px);margin:18px 0 12px}.line{width:min(100%,400px);margin-bottom:28px}.pause{right:auto;left:max(4vw,28px);bottom:40px}.names p{font-size:16px}.names strong{font-size:19px}
+  .act{flex-wrap:wrap}.btn{flex:none;padding:0 24px}
+  .hint{top:auto;bottom:26px}
+  @supports (background:color-mix(in srgb,red,blue)){[data-q=lite] .shade{background:linear-gradient(90deg,color-mix(in srgb,var(--ground) 73%,#0000),#0000 42%)}}
+}
+@media(min-aspect-ratio:1/1) and (max-width:1000px){.bar nav{display:none}.menu{display:block}}
+
+@keyframes settle{from{transform:scale(1.09)}}
+@keyframes lift{to{opacity:0;visibility:hidden}}
+@keyframes up{from{transform:translateY(105%)}}
+@keyframes fade{from{opacity:0}}
+@keyframes drift{from{transform:translate3d(-.6%,1%,0) scale(1);opacity:.75}to{transform:translate3d(.9%,-1.6%,0) scale(1.045,1.02);opacity:1}}
+/* three slow swings of different length on separate properties, so the path never visibly repeats */
+@keyframes bob{from{translate:0 calc(var(--dy)*-1)}to{translate:0 var(--dy)}}
+@keyframes sway{from{transform:translate3d(calc(var(--dx)*-1),0,0) rotateY(calc(var(--f)*-1))}to{transform:translate3d(var(--dx),0,0) rotateY(var(--f))}}
+@keyframes roll{from{rotate:calc(var(--r)*-1)}to{rotate:var(--r)}}
+@keyframes rise{0%{transform:translate3d(0,0,0);opacity:0}15%,70%{opacity:.85}100%{transform:translate3d(14px,-130px,0);opacity:0}}
+.away *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.veil{display:none}.dust{display:none}}

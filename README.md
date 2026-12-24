@@ -2,7 +2,7 @@
 
 The hero of a perfume discovery store: three fictional scents, each with its own world of colour, light and ingredients. The bottle is live glass that you turn with a finger, and the liquid inside moves with it.
 
-**Live: [keymode.com/sillage](https://keymode.com/sillage)**
+**Live: [mahdisoleymani-dev.github.io/sillage](https://mahdisoleymani-dev.github.io/sillage/)**
 
 <p>
   <img src="docs/amber.webp" width="32%" alt="Oud &amp; Amber: an arched amber bottle in front of a glowing orange disc">
@@ -41,6 +41,8 @@ Then open <http://localhost:4173>. The addresses it prints also work from a phon
 |---|---|
 | `node onefile.mjs` | `sillage-mobile.html`, the whole page in one file |
 | `node site.mjs` | `sillage-site.zip`, ready for a web server |
+
+Every push to `main` puts the page live on GitHub Pages (`.github/workflows/pages.yml`).
 
 ## Files
 
